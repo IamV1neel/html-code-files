@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google - Campus Recruitment 2025</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            color: #4285F4;
+            margin-bottom: 10px;
+        }
+        p {
+            font-size: 14px;
+            color: #666;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        button {
+            background: #4285F4;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #3367D6;
+        }
+        /* Loading animation */
+        .loading {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ccc;
+            border-top: 4px solid #4285F4;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% {transform: rotate(0deg);}
+            100% {transform: rotate(360deg);}
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="formContainer">
+        <h1>Google Careers</h1>
+        <p>Campus Recruitment Drive 2025</p>
+        <form id="hiringForm">
+            <input type="text" id="fullName" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+            <input type="text" id="collegeName" placeholder="College Name" required>
+            <input type="number" placeholder="Graduation Year" required>
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+
+    <!-- Fake Loading Screen -->
+    <div class="container loading" id="loadingScreen">
+        <div class="spinner"></div>
+        <p>Reviewing your application...</p>
+    </div>
+
+    <script>
+        document.getElementById('hiringForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value;
+            const college = document.getElementById('collegeName').value;
+
+            // Hide form & show loading screen
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('loadingScreen').style.display = 'flex';
+
+            // Wait 3 seconds, then redirect to funny personalized image
+            setTimeout(() => {
+                // Encode the name & college into a meme text URL
+                const memeURL = `https://api.memegen.link/images/fry/${encodeURIComponent(name + " from " + college + " is Hired!")}/Just kidding 😂.png`;
+                window.location.href = memeURL;
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
